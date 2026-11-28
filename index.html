@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Bucher | Piano Lessons in Ann Arbor</title>
+<meta name="description" content="In-home piano lessons in Ann Arbor, MI for all ages and levels. $35 per 30-minute lesson, taught on your own piano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --paper: #fafaf7;
+    --red: #d7373f;
+    --grey: #5c5c5c;
+    --line: #dcdcd6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .hero-top {
+    position: relative;
+    z-index: 2;
+    text-align: right;
+    padding-top: 48px;
+    font-weight: 800;
+    font-size: clamp(18px, 2.4vw, 24px);
+    line-height: 1.5;
+  }
+  .hero-top .big { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: 0.03em; }
+  .hero-top .places { margin-top: 14px; }
+  .lid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  .hero-body {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    padding-top: clamp(120px, 20vw, 220px);
+    padding-bottom: 36px;
+  }
+  .name {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-weight: 400;
+    color: var(--red);
+    font-size: clamp(64px, 12vw, 128px);
+    line-height: 0.9;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .role { font-weight: 800; font-size: clamp(20px, 2.6vw, 28px); margin: 6px 0 22px; }
+  .contact-line { font-weight: 800; font-size: 20px; margin: 0; }
+  .contact-line a { text-decoration: none; }
+  .contact-line a:hover { text-decoration: underline; }
+  .hero-body, .keys { background: transparent; }
+  .hero-dark { background: var(--ink); margin-top: -1px; }
+
+  /* piano keys */
+  .keys {
+    display: flex;
+    height: 110px;
+    background: var(--ink);
+    padding: 0 24px 24px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .key {
+    position: relative;
+    flex: 1;
+    background: #fff;
+    border-right: 3px solid var(--ink);
+  }
+  .key.b::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -32%;
+    width: 58%;
+    height: 60%;
+    background: var(--ink);
+    z-index: 1;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    margin: 0 0 24px;
+    letter-spacing: 0.02em;
+  }
+  h2 span { color: var(--red); }
+
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--ink);
+    padding: 24px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+  .card p { margin: 0; color: var(--grey); }
+  .price {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .about p { margin: 0 0 16px; }
+  .facts { list-style: none; padding: 0; margin: 0; }
+  .facts li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts li:first-child { padding-top: 0; }
+  .facts strong { display: block; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+
+  .contact { background: var(--ink); color: #fff; border-top: none !important; }
+  .contact h2 span { color: var(--red); }
+  .contact p { max-width: 560px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    font-weight: 800;
+    text-decoration: none;
+    border: 2px solid #fff;
+  }
+  .btn.primary { background: var(--red); border-color: var(--red); }
+  .btn:hover { filter: brightness(1.1); }
+
+  footer { background: var(--ink); color: #9a9a9a; font-size: 14px; padding: 0 0 32px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .lesson-grid, .about { grid-template-columns: 1fr; gap: 16px; }
+    .about { gap: 28px; }
+    section { padding: 52px 0; }
+    .keys { height: 80px; padding: 0 16px 16px; }
+    .wrap { padding: 0 16px; }
+    .hero-top { padding-top: 28px; }
+    .hero-body { padding-top: 150px; }
+    .name { font-size: 54px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- grand piano lid: dark area with the curved edge from the business card -->
+  <svg class="lid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 330 C 260 300, 470 330, 540 440 C 610 560, 640 680, 780 740 C 880 785, 950 800, 1000 820 L 1000 1000 L 0 1000 Z" fill="#1c1c1c"/>
+  </svg>
+  <div class="wrap hero-top">
+    <div class="big">PIANO LESSONS</div>
+    <div>All ages &amp; levels</div>
+    <div class="places">Ann Arbor, MI<br>Skagway, AK</div>
+  </div>
+  <div class="wrap hero-body">
+    <h1 class="name">Brian Bucher</h1>
+    <p class="role">Piano Teacher</p>
+    <p class="contact-line"><a href="tel:+14843211374">484-321-1374</a></p>
+    <p class="contact-line"><a href="mailto:brianbucher4@gmail.com">brianbucher4@gmail.com</a></p>
+  </div>
+</header>
+<div class="hero-dark">
+  <div class="keys" aria-hidden="true">
+    <div class="key b"></div><div class="key b"></div><div class="key"></div>
+    <div class="key b"></div><div class="key b"></div><div class="key b"></div><div class="key"></div>
+    <div class="key b"></div><div class="key b"></div><div class="key"></div>
+    <div class="key b"></div><div class="key b"></div><div class="key b"></div><div class="key"></div>
+  </div>
+</div>
+
+<main>
+  <section id="lessons">
+    <div class="wrap">
+      <h2>Lessons <span>at home</span></h2>
+      <p>I teach piano lessons in Ann Arbor during the academic year, for students of every age and level. I come to you, and we work on the piano in your own home, so you practice on the same instrument you learn on.</p>
+      <div class="lesson-grid">
+        <div class="card">
+          <div class="price">$35</div>
+          <h3>per 30-minute lesson</h3>
+          <p>Lessons run through the school year.</p>
+        </div>
+        <div class="card">
+          <h3>In your home</h3>
+          <p>Lessons are held at the student's house, on the student's piano. No driving to a studio.</p>
+        </div>
+        <div class="card">
+          <h3>All ages &amp; levels</h3>
+          <p>Kids, teens, and adults, from first lessons to experienced players.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About <span>Brian</span></h2>
+        <p>I have been teaching piano for the past ten years. I'm now settled in Ann Arbor, where I teach lessons through the academic year.</p>
+        <p>In the summer season I perform in Skagway, Alaska, playing for cruise ship visitors at the Historic Skagway Inn.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>Teaching</strong>10 years of piano instruction</li>
+        <li><strong>Education</strong>B.A. in Music and History, Washington College, Chestertown, MD</li>
+        <li><strong>Performing</strong>Seasonal pianist at the Historic Skagway Inn, Skagway, AK</li>
+        <li><strong>Based in</strong>Ann Arbor, MI</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Get <span>in touch</span></h2>
+      <p>To set up lessons or ask about openings, call, text, or email me.</p>
+      <div class="buttons">
+        <a class="btn primary" href="mailto:brianbucher4@gmail.com?subject=Piano%20lessons">Email brianbucher4@gmail.com</a>
+        <a class="btn" href="tel:+14843211374">Call 484-321-1374</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr">2026</span> Brian Bucher &middot; Piano lessons in Ann Arbor, MI</div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
